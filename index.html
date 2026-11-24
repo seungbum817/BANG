@@ -16,12 +16,69 @@
 
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/css/SpoqaHanSansNeo-kr.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Gothic:wght@400;700;800&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
     @font-face {
       font-family: 'CookieRun';
       src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/CookieRun-Regular.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'GmarketSans';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'SCoreDream';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-4Regular.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'NanumSquareNeo';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_11-01@1.0/NanumSquareNeo-Variable.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Paperlogy';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Freesentation';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-5Medium.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'MaruBuri';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_20-10-21@1.0/MaruBuri-Regular.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'RIDIBatang';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Cafe24SsurroundAir';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24SsurroundAir.woff') format('woff');
       font-weight: 400;
       font-style: normal;
       font-display: swap;
@@ -1399,7 +1456,7 @@
       background: linear-gradient(90deg, var(--accent) 0%, #fb923c 100%);
     }
 
-    /* 나의 평점 기준표 (세로형 타임라인/사다리) */
+    /* 나의 평점 기준표 (세로형 타임라인/사다리) — 점수 칸 가로 길이 통일 */
     .rating-guide-vertical {
       display: flex;
       flex-direction: column;
@@ -1425,7 +1482,10 @@
       border-color: var(--gold-border);
     }
     .rg-score-badge {
-      min-width: 72px;
+      width: 92px;
+      min-width: 92px;
+      max-width: 92px;
+      flex: 0 0 92px;
       padding: 6px 10px;
       border-radius: 9px;
       background: var(--bg-card);
@@ -1438,6 +1498,8 @@
       justify-content: center;
       gap: 4px;
       flex-shrink: 0;
+      white-space: nowrap;
+      box-sizing: border-box;
       box-shadow: 0 2px 5px var(--shadow-1);
     }
     .rg-row.tier-top .rg-score-badge {
@@ -3746,9 +3808,9 @@
       z-index: 2;
     }
 
-    .cal-split-grid { width: 100%; height: 100%; display: grid; gap: 1px; background: rgba(0,0,0,0.4); }
-    .cal-split-grid.count-2 { grid-template-columns: 1fr 1fr; }
-    .cal-split-grid.count-3, .cal-split-grid.count-4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    /* 하루 2개 플레이 시에도 세로로 늘어나지 않도록 2x2 보통 크기를 유지하고, 2개·3개 플레이 시 빈 칸 회색 음영 제거 */
+    .cal-split-grid { width: 100%; height: 100%; display: grid; gap: 1px; background: transparent; }
+    .cal-split-grid.count-2, .cal-split-grid.count-3, .cal-split-grid.count-4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
     .cal-split-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .cal-day-detail {
@@ -4058,6 +4120,14 @@
     .awards-title { text-align: center; font-size: calc(28px * var(--fs)); font-weight: 900; color: var(--strong); margin-bottom: 26px; letter-spacing: -0.5px; }
     .mobile-break { display: none; }
     .awards-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 30px; flex-wrap: wrap; }
+    .awards-clear-bar { display: flex; justify-content: flex-end; align-items: center; margin: -12px 0 20px; }
+    .awards-clear-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: var(--bg-card); border: 1px solid rgba(34, 197, 94, 0.42); color: var(--strong); font-size: calc(12.5px * var(--fs)); font-weight: 800; letter-spacing: 0.2px; box-shadow: 0 2px 8px var(--shadow-1); }
+    .awards-clear-pill.all-clear { background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.7); }
+    .awards-clear-pill .clear-ico { color: #16a34a; display: inline-flex; align-items: center; }
+    .awards-clear-pill svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; display: block; }
+    .awards-clear-pill .clear-num { color: #16a34a; font-variant-numeric: tabular-nums; }
+    .awards-clear-pill .clear-tag { font-size: calc(11px * var(--fs)); font-weight: 900; letter-spacing: 0.5px; color: var(--muted); }
+    [data-theme="dark"] .awards-clear-pill .clear-ico, [data-theme="dark"] .awards-clear-pill .clear-num { color: #4ade80; }
     .award-tab { padding: 7px 16px; border: 1px solid var(--line); background: var(--bg-card); border-radius: 999px; font-size: calc(13px * var(--fs)); font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.2s; font-family: inherit; }
     .award-tab:hover { background: var(--bg-soft); }
     .award-tab.active { background: var(--invert-bg); color: var(--invert-text); border-color: var(--invert-bg); }
@@ -4242,7 +4312,7 @@
       .mbti-badge-big { font-size: calc(24px * var(--fs)); }
       .prio-bar-label { width: 78px; font-size: calc(11px * var(--fs)); }
       .rg-row { padding: 10px 12px; gap: 10px; }
-      .rg-score-badge { min-width: 62px; font-size: calc(12.5px * var(--fs)); padding: 5px 8px; }
+      .rg-score-badge { width: 82px; min-width: 82px; max-width: 82px; flex: 0 0 82px; font-size: calc(12.5px * var(--fs)); padding: 5px 8px; }
       .rg-desc { font-size: calc(12.5px * var(--fs)); }
 
       .recap-section { padding: 14px 12px 50px; overflow-x: hidden; width: 100%; box-sizing: border-box; }
@@ -4334,6 +4404,9 @@
       .award-theme { font-size: calc(12px * var(--fs)); height: 2.5em; }
       .award-store { font-size: calc(9.5px * var(--fs)); }
       .awards-top-grid .award-card { max-width: 140px; }
+      .awards-clear-bar { margin: -8px 0 14px; }
+      .awards-clear-pill { padding: 5px 11px; font-size: calc(11.5px * var(--fs)); gap: 5px; }
+      .awards-clear-pill svg { width: 12.5px; height: 12.5px; }
     }
   </style>
 </head>
@@ -4452,7 +4525,7 @@
           <span>다크</span>
         </button>
         <button class="sb-util-btn" onclick="openSettings()" title="환경 설정">
-          <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06-.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>설정</span>
         </button>
       </div>
@@ -4485,7 +4558,7 @@
             <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
           </button>
           <button class="mobile-util-btn" onclick="openSettings()" title="환경 설정">
-            <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06-.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
         </div>
       </div>
@@ -5308,6 +5381,16 @@
           <ul class="stat-list" id="escStatStreaks"></ul>
           <div id="escMoreStreaksWrap"></div>
         </div>
+        <div class="stat-box">
+          <h3><span style="display:inline-flex; align-items:center; gap:6px;"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> 난이도(코방)</span><span class="stat-count-pill" id="escCountDiffKo">총 0단계</span></h3>
+          <ul class="stat-list" id="escStatDiffKo"></ul>
+          <div id="escMoreDiffKoWrap"></div>
+        </div>
+        <div class="stat-box">
+          <h3><span style="display:inline-flex; align-items:center; gap:6px;"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 플레이 인원</span><span class="stat-count-pill" id="escCountPax">총 0종류</span></h3>
+          <ul class="stat-list" id="escStatPax"></ul>
+          <div id="escMorePaxWrap"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -5386,7 +5469,22 @@
         <select id="s_font">
           <option value="'Pretendard Variable', Pretendard, sans-serif">프리텐다드 Variable (선명한 가독성, 기본)</option>
           <option value="'SUIT Variable', sans-serif">수트 SUIT Variable (모던/티켓북 감성)</option>
+          <option value="'Noto Sans KR', sans-serif">노토 산스 KR (구글 본고딕 · 표준 본문)</option>
+          <option value="'NanumSquareNeo', 'Pretendard Variable', sans-serif">나눔스퀘어 네오 (깔끔한 모던 고딕)</option>
+          <option value="'Spoqa Han Sans Neo', 'Pretendard Variable', sans-serif">스포카 한 산스 네오 (숫자·UI 특화 고딕)</option>
+          <option value="'IBM Plex Sans KR', sans-serif">IBM 플렉스 산스 KR (테크·아카이브 고딕)</option>
+          <option value="'Nanum Gothic', sans-serif">나눔고딕 (클래식 스탠다드 고딕)</option>
+          <option value="'Paperlogy', 'Pretendard Variable', sans-serif">페이퍼로지 (선명한 매거진·보드 감성)</option>
+          <option value="'Freesentation', 'Pretendard Variable', sans-serif">프리젠테이션 (깔끔한 리포트·대시보드)</option>
+          <option value="'GmarketSans', 'Pretendard Variable', sans-serif">지마켓 산스 (시원한 타이틀 고딕)</option>
+          <option value="'SCoreDream', 'Pretendard Variable', sans-serif">에스코어 드림 (단정한 페이퍼 고딕)</option>
+          <option value="'Cafe24SsurroundAir', 'Pretendard Variable', sans-serif">카페24 써라운드 에어 (부드러운 라운드)</option>
           <option value="'Gowun Dodum', sans-serif">고운돋움 (단정한 아카이브)</option>
+          <option value="'Gowun Batang', serif">고운바탕 (부드러운 감성 바탕)</option>
+          <option value="'MaruBuri', serif">마루 부리 (감성 명조/세리프)</option>
+          <option value="'RIDIBatang', serif">리디바탕 (단정한 북·티켓북 명조)</option>
+          <option value="'Noto Serif KR', serif">노토 세리프 KR (본명조·정통 세리프)</option>
+          <option value="'Nanum Myeongjo', serif">나눔명조 (서정적인 클래식 명조)</option>
           <option value="'CookieRun', 'Pretendard Variable', sans-serif">쿠키런 (캐주얼/귀여운)</option>
           <option value="'Nanum Pen Script', cursive">나눔손글씨 펜 (다이어리 손글씨)</option>
         </select>
@@ -8403,7 +8501,7 @@
         return;
       }
 
-      const maxVal = sortedArr[0][1] || 1;
+      const maxVal = Math.max(...sortedArr.map(e => e[1]), 1);
       listEl.innerHTML = sortedArr.map((entry, idx) => {
         const name = entry[0];
         const count = entry[1];
@@ -8477,7 +8575,7 @@
 
     function getDomainStatIds(domain) {
       return domain === 'escape'
-        ? { listIds: ['escStatComps', 'escStatGenres', 'escStatBrands', 'escStatRegions', 'escStatCompRatings', 'escStatStoreRatings', 'escStatScoreDist', 'escStatStreaks'], btnId: 'toggleAllEscapeStatsBtn', modalId: 'escapeDashboardModal' }
+        ? { listIds: ['escStatComps', 'escStatGenres', 'escStatBrands', 'escStatRegions', 'escStatCompRatings', 'escStatStoreRatings', 'escStatScoreDist', 'escStatStreaks', 'escStatDiffKo', 'escStatPax'], btnId: 'toggleAllEscapeStatsBtn', modalId: 'escapeDashboardModal' }
         : { listIds: ['stgStatCast', 'stgStatTitles', 'stgStatPlaces', 'stgStatComps'], btnId: 'toggleAllStageStatsBtn', modalId: 'stageDashboardModal' };
     }
 
@@ -8606,6 +8704,50 @@
         return numB - numA;
       });
 
+      // 코방 난이도별 횟수 집계 ('난이도(코방)' 항목)
+      const diffKoMap = {};
+      let diffKoTotal = 0;
+      escapeData.forEach(item => {
+        const raw = item['난이도(코방)'];
+        if (raw === undefined || raw === null) return;
+        const trimmed = String(raw).trim();
+        if (!trimmed || trimmed === '-' || trimmed === '없음') return;
+        const dNum = num(trimmed);
+        const label = (dNum !== null && dNum > 0)
+          ? (Math.abs(dNum * 10 - Math.round(dNum * 10)) < 1e-6 ? dNum.toFixed(1) : String(dNum))
+          : trimmed;
+        diffKoMap[label] = (diffKoMap[label] || 0) + 1;
+        diffKoTotal++;
+      });
+      const sortedDiffKo = Object.entries(diffKoMap).sort((a, b) => {
+        if (b[1] !== a[1]) return b[1] - a[1];
+        const numA = parseFloat(a[0]);
+        const numB = parseFloat(b[0]);
+        if (!isNaN(numA) && !isNaN(numB)) return numB - numA;
+        return a[0].localeCompare(b[0]);
+      });
+
+      // 플레이 인원별 횟수 집계 ('플레이 인원' 항목)
+      const paxMap = {};
+      let paxTotal = 0;
+      escapeData.forEach(item => {
+        const raw = getEscapePax(item);
+        if (raw === undefined || raw === null) return;
+        const trimmed = String(raw).trim();
+        if (!trimmed || trimmed === '-' || trimmed === '0' || trimmed === '없음') return;
+        const pureMatch = trimmed.match(/^(\d+)\s*(명|인)?$/);
+        const label = pureMatch ? `${parseInt(pureMatch[1], 10)}명` : trimmed;
+        paxMap[label] = (paxMap[label] || 0) + 1;
+        paxTotal++;
+      });
+      const sortedPax = Object.entries(paxMap).sort((a, b) => {
+        if (b[1] !== a[1]) return b[1] - a[1];
+        const numA = parseInt(a[0], 10);
+        const numB = parseInt(b[0], 10);
+        if (!isNaN(numA) && !isNaN(numB)) return numA - numB;
+        return a[0].localeCompare(b[0]);
+      });
+
       const avgRating = ratingCount > 0 ? (totalRating / ratingCount).toFixed(2) : "0.00";
       const sortAll = (map) => Object.entries(map).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
@@ -8645,6 +8787,8 @@
       renderExpandableRatingList('escStatStoreRatings', 'escMoreStoreRatingsWrap', 'escCountStoreRatings', '곳', sortedStoreRatings, 'escape');
       renderExpandableRankList('escStatScoreDist', 'escMoreScoreDistWrap', 'escCountScoreDist', '점수대', sortedScoreDist, Math.max(1, ratingCount), 'escape');
       renderExpandableRankList('escStatStreaks', 'escMoreStreaksWrap', 'escCountStreaks', '종류', sortedStreaks, Math.max(1, totalStreakDays), 'escape');
+      renderExpandableRankList('escStatDiffKo', 'escMoreDiffKoWrap', 'escCountDiffKo', '단계', sortedDiffKo, Math.max(1, diffKoTotal), 'escape');
+      renderExpandableRankList('escStatPax', 'escMorePaxWrap', 'escCountPax', '종류', sortedPax, Math.max(1, paxTotal), 'escape');
       syncDomainStatToggleBtn('escape');
 
       showModal('escapeDashboardModal');
@@ -9086,7 +9230,7 @@
       if (name.includes('문제') || name.includes('퍼즐')) return GENRE_SVGS.puzzle;
       if (name.includes('스토리') || name.includes('세계관') || name.includes('시나리오')) return GENRE_SVGS.story;
       if (name.includes('연출') || name.includes('미술') || name.includes('시각') || name.includes('인테리어')) return GENRE_SVGS.drama;
-      if (name.includes('장치') || name.includes('기계')) return `<svg class="award-svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
+      if (name.includes('장치') || name.includes('기계')) return `<svg class="award-svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06-.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
       if (name.includes('감성') || name.includes('드라마') || name.includes('로맨스')) return GENRE_SVGS.emotion;
       if (name.includes('액션') || name.includes('어드벤처') || name.includes('활동성') || name.includes('탐험')) return GENRE_SVGS.adventure;
       if (name.includes('추리') || name.includes('미스터리') || name.includes('범죄')) return GENRE_SVGS.reasoning;
@@ -9165,6 +9309,25 @@
         } else singleAwards.push(aw);
       });
 
+      let totalThemeAwards = 0;
+      let clearedThemeAwards = 0;
+      const isAwardThemeCleared = (aw) => {
+        const awardName = String(aw['수상부문'] || '-').trim();
+        const isStoreAward = awardName.includes('카페') || awardName.includes('매장') || awardName.includes('브랜드') || awardName.includes('제작사');
+        const themeName = String(aw['테마명'] || '').trim();
+        if (isStoreAward || !themeName || themeName === '-') return { eligible: false, cleared: false };
+        const awardThemeClean = themeName.replace(/\s+/g, '').toLowerCase();
+        const isPlayed = escapeData.some(played => String(played['테마명'] || '').replace(/\s+/g, '').toLowerCase() === awardThemeClean);
+        return { eligible: true, cleared: isPlayed };
+      };
+      filtered.forEach(aw => {
+        const st = isAwardThemeCleared(aw);
+        if (st.eligible) {
+          totalThemeAwards++;
+          if (st.cleared) clearedThemeAwards++;
+        }
+      });
+
       const createCard = (aw) => {
         const awardName = String(aw['수상부문'] || '-').trim();
         const isStoreAward = awardName.includes('카페') || awardName.includes('매장') || awardName.includes('브랜드') || awardName.includes('제작사');
@@ -9174,10 +9337,9 @@
         let themeHtml = `<div class="award-theme">${escHtml(aw['테마명'] || '-')}</div>`;
         let clearBadgeHtml = '';
 
-        if (!isStoreAward && aw['테마명']) {
-          const awardThemeClean = String(aw['테마명']).replace(/\s+/g, '').toLowerCase();
-          const isPlayed = escapeData.some(played => String(played['테마명'] || '').replace(/\s+/g, '').toLowerCase() === awardThemeClean);
-          if (isPlayed) clearBadgeHtml = `<div class="clear-badge">${SVG_CHECK_STAMP}<span>CLEAR</span></div>`;
+        const clearStatus = isAwardThemeCleared(aw);
+        if (clearStatus.cleared) {
+          clearBadgeHtml = `<div class="clear-badge">${SVG_CHECK_STAMP}<span>CLEAR</span></div>`;
         }
         if (isStoreAward) {
           storeHtml = `<div class="award-store" style="color:transparent; user-select:none;">-</div>`;
@@ -9197,6 +9359,10 @@
       };
 
       let html = '';
+      if (totalThemeAwards > 0) {
+        const allClearCls = clearedThemeAwards === totalThemeAwards ? ' all-clear' : '';
+        html += `<div class="awards-clear-bar"><span class="awards-clear-pill${allClearCls}"><span class="clear-ico">${SVG_CHECK_STAMP}</span><span class="clear-num">${clearedThemeAwards}/${totalThemeAwards}</span><span class="clear-tag">CLEAR</span></span></div>`;
+      }
       if (topAwards.length > 0) {
         topAwards.sort((a, b) => String(a['수상부문']).localeCompare(String(b['수상부문'])));
         html += `<div class="awards-top-grid">` + topAwards.map(createCard).join('') + `</div>`;
@@ -9268,7 +9434,7 @@
       body.classList.remove('font-hand', 'font-cookie', 'font-gowun');
       if (appSettings.font.includes('Nanum Pen')) body.classList.add('font-hand');
       else if (appSettings.font.includes('CookieRun')) body.classList.add('font-cookie');
-      else if (appSettings.font.includes('Gowun')) body.classList.add('font-gowun');
+      else if (appSettings.font.includes('Gowun') || appSettings.font.includes('MaruBuri') || appSettings.font.includes('RIDIBatang')) body.classList.add('font-gowun');
 
       body.classList.remove('fs-s', 'fs-m', 'fs-l');
       body.classList.add(appSettings.fontSize || 'fs-m');
@@ -9318,10 +9484,10 @@
         mbti: '',
         fearType: '',       // 쫄/탱
         preferenceRaw: '',  // 선호도 원문
-        priorityItems: [],      // 선호도 / 중요도 분리 배열
+        priorityItems: [],     // 선호도 / 중요도 분리 배열
         lockDevice: '',     // 장치/자물쇠
-        etcTraits: [],          // 기타 성향 (또는 추가 커스텀 항목)
-        ratingItems: []         // 점수 (A열 숫자 : B열 설명)
+        etcTraits: [],         // 기타 성향 (또는 추가 커스텀 항목)
+        ratingItems: []        // 점수 (A열 숫자 : B열 설명)
       };
 
       if (!Array.isArray(rows) || rows.length === 0) return result;
