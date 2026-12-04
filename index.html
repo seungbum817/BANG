@@ -3747,8 +3747,7 @@
     .cal-cell:hover { background: var(--bg-faint); }
     .cal-cell.empty { background: var(--bg-faint); cursor: default; opacity: 0.55; }
     .cal-cell.selected {
-      outline: 2.5px solid var(--accent);
-      outline-offset: -2.5px;
+      outline: none;
       z-index: 4;
     }
     .cal-date-num {
@@ -3916,6 +3915,8 @@
       align-items: center;
       z-index: 100;
       padding: 20px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
     .modal-content {
       background: var(--bg-card);
@@ -4356,8 +4357,8 @@
       .cal-day-detail { padding: 14px; }
       .cal-day-list { grid-template-columns: 1fr; }
 
-      .modal-overlay { padding: 10px; }
-      .modal-content { padding: 20px 15px; max-height: 88vh; }
+      .modal-overlay { padding: 16px; }
+      .modal-content { padding: 20px 15px; max-height: 84vh; }
       .close-btn { top: 14px; right: 14px; width: 32px; height: 32px; font-size: 16px; }
       .stat-modal-header {
         flex-direction: column;
@@ -9388,16 +9389,19 @@
 
     function showModal(id) {
       const el = document.getElementById(id);
-      if (el.style.display === 'flex') return;
+      if (!el || el.style.display === 'flex') return;
       el.style.display = 'flex';
+      const content = el.querySelector('.modal-content');
+      if (content) content.scrollTop = 0;
       history.pushState({ modal: id }, '');
     }
     function closeModal(modalId) {
       const el = document.getElementById(modalId);
-      if (el.style.display !== 'none' && el.style.display !== '' && history.state && history.state.modal === modalId) {
+      if (!el) return;
+      const wasOpen = el.style.display !== 'none' && el.style.display !== '';
+      el.style.display = 'none';
+      if (wasOpen && history.state && history.state.modal === modalId) {
         history.back();
-      } else {
-        el.style.display = 'none';
       }
     }
     window.addEventListener('popstate', () => {
@@ -9409,8 +9413,19 @@
         if (open) closeModal(open.id);
       }
     });
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      let downOnOverlay = false;
+      overlay.addEventListener('pointerdown', (event) => {
+        downOnOverlay = (event.target === overlay);
+      });
+      overlay.addEventListener('click', (event) => {
+        if (event.target === overlay && downOnOverlay) {
+          closeModal(overlay.id);
+        }
+        downOnOverlay = false;
+      });
+    });
     window.addEventListener('click', function(event) {
-      if (event.target.classList.contains('modal-overlay')) closeModal(event.target.id);
       if (!event.target.closest('.pax-tooltip')) {
         document.querySelectorAll('.pax-tooltip.show').forEach(t => t.classList.remove('show'));
       }
